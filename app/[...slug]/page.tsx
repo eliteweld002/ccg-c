@@ -18,7 +18,7 @@ const gasData: Record<string, { name: string; valve: string; intro: string; uses
   acetylene: { name: 'Acetylene', valve: 'CGA 510', intro: 'A high-temperature fuel gas for welding, cutting and brazing.', uses: ['Gas welding', 'Brazing', 'Cutting', 'Heating'], image: '/images/acetylene-brazing.webp', imageAlt: 'Technician brazing copper pipe joints with a torch and filler rod' },
   'carbon-dioxide': { name: 'Carbon Dioxide', valve: 'CGA 320', intro: 'A versatile gas for beverage service, welding and controlled environments.', uses: ['Draft beer and beverage service', 'MIG welding', 'Greenhouse enrichment', 'Food packaging'], image: '/images/co2-food-packaging.webp', imageAlt: 'Controlled-atmosphere food tray packaging equipment' },
   nitrogen: { name: 'Nitrogen', valve: 'CGA 580', intro: 'A dry, inert gas for purging, pressure testing and process applications.', uses: ['Pressure testing', 'Purging', 'Food packaging', 'Laser cutting'], image: '/images/hvac-nitrogen.webp', imageAlt: 'HVAC technician checking a pressure regulator beside a secured nitrogen cylinder' },
-  'argon-co2-75-25': { name: 'Argon/CO2 Mixes', valve: 'CGA 580', intro: 'Argon and Carbon Dioxide shielding blends for productive MIG welding. Match the blend to your metal, wire and welding process; ask about 75/25 and other application-specific mixtures.', uses: ['MIG welding', 'Mild steel fabrication', 'Structural welding', 'Repair work'], image: '/images/welder.webp', imageAlt: 'Fabricator welding steel components' },
+  'argon-co2-75-25': { name: 'Argon/CO2 Mixes', valve: 'CGA 580', intro: 'Argon and Carbon Dioxide are available in a variety of blends for productive MIG welding. Match the blend to your application, or ask us about 75/25 and other application-specific mixtures.', uses: ['MIG welding', 'Mild steel fabrication', 'Structural welding', 'Repair work'], image: '/images/welder.webp', imageAlt: 'Fabricator welding steel components' },
   helium: { name: 'Helium', valve: 'Confirm for your grade and cylinder', intro: 'A light, inert gas for specialty shielding, leak detection, analytical work and balloon inflation. Tell us your application so we can confirm a suitable grade and cylinder.', uses: ['Specialty welding and shielding', 'Leak detection', 'Analytical and laboratory processes', 'Balloon inflation with suitable equipment'], image: '/images/helium-leak-testing.webp', imageAlt: 'Technician checking a vacuum chamber with a helium leak detector' },
   hydrogen: { name: 'Hydrogen', valve: 'Confirm with the team before ordering', intro: 'Hydrogen for industrial and specialty processes, including controlled atmospheres and analytical applications. Confirm the required purity, connection and handling setup before ordering.', uses: ['Controlled process atmospheres', 'Analytical and laboratory applications', 'Specialty industrial processes', 'Application-specific gas mixtures'], image: '/images/plant-pipework.webp', imageAlt: 'Industrial process pipework for controlled gas applications' },
   'beer-gas': { name: 'Beer gas', valve: 'Confirm for the specified blend and system', intro: 'A blended gas for stable, consistent draft beverage service.', uses: ['Draft beer', 'Cider service', 'Beverage dispensing', 'Hospitality venues'], image: '/images/beer-taps.webp', imageAlt: 'Clean draft beverage taps' },
@@ -37,6 +37,14 @@ const gasNotes: Record<string, string> = {
 }
 const sectors = ['fabrication', 'agriculture', 'automotive-truck-trailer-repair', 'hospitality', 'hvac-and-plumbing', 'independent-welders']
 const sectorNames: Record<string,string> = { fabrication: 'Fabrication and manufacturing', agriculture: 'Agriculture', 'automotive-truck-trailer-repair': 'Automotive, truck and trailer repair', hospitality: 'Hospitality', 'hvac-and-plumbing': 'HVAC and plumbing', 'independent-welders': 'Independent welders' }
+const sectorDescriptions: Record<string, string> = {
+  fabrication: 'Shielding gases and cylinder options for MIG, TIG and production welding.',
+  agriculture: 'Oxygen and acetylene for equipment repair, cutting and farm workshops.',
+  'automotive-truck-trailer-repair': 'Welding, cutting and heating gases for vehicle and trailer repairs.',
+  hospitality: 'Carbon dioxide and beer gas for draft beverage systems.',
+  'hvac-and-plumbing': 'Nitrogen for pressure testing and purging; oxygen and acetylene for brazing.',
+  'independent-welders': 'Argon and welding blends with cylinder options for independent jobs.',
+}
 
 // Enumerate the ZIP's original routes for the static Sites deployment.
 export function generateStaticParams() {
@@ -71,7 +79,22 @@ function GasDetail({ slug }: { slug: string }) {
 
 }
 
-function Industries() { return <Standard eyebrow="Industries" title="Gas supply for industry in Ontario, Canada." intro="Practical cylinder gas service for shops, farms, trades and hospitality teams, with delivery designed around your workday."><Section><div className="grid gap-0">{sectors.map((slug,i) => <Link href={`/industries/${slug}`} key={slug} className="grid gap-7 border-t border-[#D6E2EF] py-8 md:grid-cols-[180px_1fr_auto] md:items-center"><span className="text-sm text-[#00A3AD]">0{i+1}</span><div><h2 className="text-2xl font-semibold text-[#00264D]">{sectorNames[slug]}</h2><p className="mt-2 text-[#3C536B]">Gases, cylinder service and delivery that keep your operation moving.</p></div><span className="text-[#0072CE]">View sector →</span></Link>)}</div></Section></Standard> }
+function Industries() {
+  return <Standard eyebrow="Industries" title="Gas supply for industry in Ontario, Canada." intro="Practical cylinder gas service for shops, farms, trades and hospitality teams, with delivery designed around your workday.">
+    <Section>
+      <div className="grid gap-0">
+        {sectors.map((slug, i) => <Link href={`/industries/${slug}`} key={slug} className="grid gap-7 border-t border-[#D6E2EF] py-8 md:grid-cols-[180px_1fr_auto] md:items-center">
+          <span className="text-sm text-[#00A3AD]">0{i + 1}</span>
+          <div>
+            <h2 className="text-2xl font-semibold text-[#00264D]">{sectorNames[slug]}</h2>
+            <p className="mt-2 text-[#3C536B]">{sectorDescriptions[slug]}</p>
+          </div>
+          <span className="text-[#0072CE]">View sector →</span>
+        </Link>)}
+      </div>
+    </Section>
+  </Standard>
+}
 function IndustryDetail({ slug }: { slug: string }) {
   type IndustryProfile = {
     image: string
