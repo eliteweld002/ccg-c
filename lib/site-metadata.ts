@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 // canonical tags, the sitemap, Open Graph URLs and structured data.
 export const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ccgcorporation.ca').replace(/\/$/, '')
 export const siteName = 'Canada Compressed Gas Corporation'
-export const siteShortName = 'CCG-C'
+export const siteShortName = 'CCGC'
 export const homeTitle = 'Industrial & Welding Gas Supplier in Ontario'
 export const homeDescription = 'Canada Compressed Gas Corporation supplies welding gases, industrial gases and forklift propane cylinders in Ontario. Request a written quote today.'
 export const sitePaths = [
